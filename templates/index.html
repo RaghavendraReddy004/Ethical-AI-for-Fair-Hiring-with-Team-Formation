@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Matcher</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-bg-glow"></div>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i data-lucide="brain-circuit"></i>
+                <h1>MatchAI</h1>
+            </div>
+            <p>Intelligent resume ranking</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Left panel: Config -->
+            <div class="panel config-panel">
+                <h2>Configuration</h2>
+                <form id="upload-form" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="jd">Job Description</label>
+                        <textarea id="jd" name="jd" rows="8" placeholder="Paste the exact requirements and responsibilities here..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="resumes">Upload Candidates</label>
+                        <div class="file-upload">
+                            <input type="file" id="resumes" name="resumes" accept=".zip" required>
+                            <div class="file-dummy">
+                                <i data-lucide="upload-cloud" class="upload-icon"></i>
+                                <span class="file-instruction">Drag & Drop ZIP or Click</span>
+                                <span id="file-name" class="file-name"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="submit-btn">
+                        <i data-lucide="zap"></i> Analyze & Rank Candidates
+                    </button>
+                </form>
+                
+                <div id="loading" class="loader-container hidden">
+                    <div class="spinner"></div>
+                    <p class="loader-text">Analyzing documents ...</p>
+                    <p class="loader-subtext">This will take a moment depending on the number of resumes.</p>
+                </div>
+                
+                <div id="error-message" class="error-banner hidden"></div>
+            </div>
+
+            <!-- Right panel: Results -->
+            <div class="panel results-panel">
+                <div class="results-header">
+                    <h2>Top Candidates</h2>
+                    <button id="download-csv" class="btn-secondary hidden" type="button">
+                        <i data-lucide="download"></i> Export CSV
+                    </button>
+                </div>
+                
+                <div id="results-container" class="results-list">
+                    <div class="empty-state">
+                        <i data-lucide="scan-line"></i>
+                        <p>Upload a job description and resumes to begin the analysis.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
